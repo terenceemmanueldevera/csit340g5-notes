@@ -37,6 +37,19 @@ app.post('/notes', async (req, res) => {
   res.status(201).json(data)
 })
 
+app.delete('/notes/:id', async (req, res) => {
+  const { error } = await supabase
+    .from('notes')
+    .delete()
+    .eq('id', req.params.id)
+
+  if (error) {
+    return res.status(500).json({ error: error.message })
+  }
+
+  res.status(204).end()
+})
+
 app.listen(3000, () => {
   console.log('Server listening on http://localhost:3000')
 })
